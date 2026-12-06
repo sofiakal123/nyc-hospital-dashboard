@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does paying more buy better hospital care in NYC?</title>
+<meta name="description" content="An interactive look at cost, quality and choice at New York City hospitals, from public data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="hc">
+  <header>
+    <h1 id="title">Does paying more buy better hospital care in NYC?</h1>
+    <p id="takeaway" data-draw="takeaway" data-source="links">—</p>
+  </header>
+
+  <section class="filters" id="filters" aria-label="Filters">
+    <label>Measure money by
+      <select class="dash-select" data-param="money"><option value="cost">What the hospital spends</option><option value="charge">List price on the bill</option></select></label>
+    <label>Measure quality by
+      <select class="dash-select" data-param="quality"><option value="death">Deaths (2021)</option><option value="safety">Safety complications (2021)</option><option value="readmit">Preventable readmissions (2016)</option></select></label>
+    <label>Borough
+      <select class="dash-select" data-param="boro"><option value="">All boroughs</option><option>Bronx</option><option>Brooklyn</option><option>Manhattan</option><option>Queens</option><option>Staten Island</option></select></label>
+    <label>Hospital A <select class="dash-select" data-draw="pick" data-param="a" data-source="hospitals"></select></label>
+    <label>Hospital B <select class="dash-select" data-draw="pick" data-param="b" data-source="hospitals"></select></label>
+  </section>
+
+  <section class="kpis" id="headline-numbers">
+    <div class="card" id="kpi-link"><span class="cap">Link between money and quality</span><span class="big" data-draw="kpi-link" data-source="links" data-field="label" data-where="view=quality">—</span><span class="cap">For the measures and borough picked above</span></div>
+    <div class="card" id="kpi-gap"><span class="cap">Highest list price vs. lowest, for a vaginal birth</span><span class="big" data-draw="kpi-gap" data-source="birthgap">—</span><span class="cap">Across NYC hospitals in 2021, adjusted for how sick patients were</span></div>
+    <div class="card" id="kpi-without"><span class="cap">Adults who went without needed medical care</span><span class="big" data-draw="kpi-without" data-source="survey" data-field="went_without_care" data-where="year=2020">—</span><span class="cap">NYC, 2020, for any reason, not only cost</span></div>
+  </section>
+
+  <section class="card" id="quality">
+    <h2>1. Do hospitals with more money get better results?</h2>
+    <p data-draw="say-quality" data-source="links">—</p>
+    <div class="legend"><span><i style="background:var(--hc-a)"></i>City public hospital (NYC Health + Hospitals)</span><span><i style="background:var(--hc-b)"></i>Other hospital</span></div>
+    <div class="plot dash-skeleton" id="quality-chart" data-draw="plot-quality" data-source="hospitals"></div>
+    <p class="cap">Each dot is a hospital. Lower on the chart is better. A trend line appears only when the pattern is too strong to be easily explained by chance. Bars on hospitals A and B show the margin of error, where the state publishes one.</p>
+  </section>
+
+  <section class="card" id="choice">
+    <h2>2. Where do people go when they have time to choose?</h2>
+    <div class="filters"><label>Compare travel with
+      <select class="dash-select" data-param="choicex"><option value="charge">List price on the bill</option><option value="cost">What the hospital spends</option><option value="safety">Safety complications</option><option value="death">Deaths</option><option value="medicaid">Share of patients on Medicaid</option></select></label></div>
+    <p data-draw="say-choice" data-source="links">—</p>
+    <div class="plot dash-skeleton" id="choice-chart" data-draw="plot-choice" data-source="hospitals"></div>
+    <p class="cap">Planned admissions only, 2021. Higher means more patients came from outside the hospital’s borough. Manhattan hospitals sit high partly because they are central, so try one borough at a time.</p>
+  </section>
+
+  <section class="card" id="prices">
+    <h2>3. What does the same care cost at each hospital?</h2>
+    <div class="filters"><label>Type of care
+      <select class="dash-select" data-param="proc"><option value="birth">Vaginal birth</option><option value="csection">C-section</option><option value="knee">Planned knee replacement</option><option value="appendix">Appendix removal</option><option value="chestpain">Chest pain</option><option value="heartfailure">Heart failure</option></select></label></div>
+    <div class="legend"><span><i style="background:var(--hc-c)"></i>What the hospital spends</span><span><i style="background:var(--hc-d)"></i>List price on the bill</span></div>
+    <div class="plot dash-skeleton" id="price-chart" data-draw="plot-prices" data-source="prices"></div>
+    <p class="cap">Average per hospital stay, 2021, adjusted for how sick patients were. Hospitals with fewer than 20 patients are left out. Neither number is what a patient pays: that depends on insurance.</p>
+  </section>
+
+  <section class="card" id="compare">
+    <h2>4. Hospital A and Hospital B, side by side</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Measure</th><th data-draw="cell" data-side="a" data-f="name" data-y="2021">—</th><th data-draw="cell" data-side="b" data-f="name" data-y="2021">—</th></tr></thead>
+      <tbody>
+        <tr><td>Hospital spends per stay</td><td data-draw="cell" data-side="a" data-f="cost" data-y="2021">—</td><td data-draw="cell" data-side="b" data-f="cost" data-y="2021">—</td></tr>
+        <tr><td>List price per stay</td><td data-draw="cell" data-side="a" data-f="charge" data-y="2021">—</td><td data-draw="cell" data-side="b" data-f="charge" data-y="2021">—</td></tr>
+        <tr><td>Deaths vs. expected <span class="cap">(1.00 = as expected, lower is better)</span></td><td data-draw="cell" data-side="a" data-f="death" data-y="2021">—</td><td data-draw="cell" data-side="b" data-f="death" data-y="2021">—</td></tr>
+        <tr><td>Complications vs. expected <span class="cap">(lower is better)</span></td><td data-draw="cell" data-side="a" data-f="safety" data-y="2021">—</td><td data-draw="cell" data-side="b" data-f="safety" data-y="2021">—</td></tr>
+        <tr><td>Preventable readmissions per 100 <span class="cap">(2016)</span></td><td data-draw="cell" data-side="a" data-f="readmit" data-y="2016">—</td><td data-draw="cell" data-side="b" data-f="readmit" data-y="2016">—</td></tr>
+        <tr><td>Patients on Medicaid</td><td data-draw="cell" data-side="a" data-f="medicaid" data-y="2021">—</td><td data-draw="cell" data-side="b" data-f="medicaid" data-y="2021">—</td></tr>
+        <tr><td>Planned patients from outside the borough</td><td data-draw="cell" data-side="a" data-f="outside" data-y="2021">—</td><td data-draw="cell" data-side="b" data-f="outside" data-y="2021">—</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section class="card" id="access">
+    <h2>5. Are people going without care?</h2>
+    <p data-draw="say-access" data-source="survey">—</p>
+    <div class="plot short dash-skeleton" id="access-chart" data-draw="plot-access" data-source="survey"></div>
+    <p class="cap">Share of NYC adults, from the Community Health Survey. The survey table doesn’t say why people went without care.</p>
+  </section>
+
+  <details id="method"><summary>How the numbers were made, and what they can’t show</summary>
+    <ul>
+      <li><b>Fair prices.</b> Each hospital’s cost is compared with what the same mix of diagnoses and severity costs at the city average. Without this, hospitals with sicker patients would look overpriced.</li>
+      <li><b>Cost and list price are different.</b> Cost is what the hospital spends to treat someone. List price (the “charge”) is what appears on the bill before insurance discounts.</li>
+      <li><b>Quality scores come from New York State.</b> They already adjust for how sick patients were. Deaths cover selected conditions; complications cover a set of preventable safety problems.</li>
+      <li><b>Years differ.</b> State death and complication scores are from 2021, a COVID year. Readmission scores stop at 2016. Each is paired with costs from its own year.</li>
+      <li><b>Which hospitals.</b> General hospitals that treated at least 30 heart failure patients that year. Calvary and Memorial are left out of sections 1 and 2 because they only do end-of-life and cancer care.</li>
+      <li><b>Patterns are not proof.</b> A link between price and quality doesn’t mean price causes quality. Reputation, funding and patients’ incomes could drive both.</li>
+      <li><b>Outside the borough</b> is worked out from the first three digits of patients’ ZIP codes, so it is approximate near borough edges.</li>
+    </ul>
+  </details>
+  <footer id="sources"><b>Data:</b> New York State Department of Health, SPARCS: <a href="https://health.data.ny.gov/d/7dtz-qxmr">hospital costs</a>, <a href="https://health.data.ny.gov/d/gnzp-ekau">2016 discharges</a>, <a href="https://health.data.ny.gov/d/tg3i-cinn">2021 discharges</a>, <a href="https://health.data.ny.gov/d/ba3n-bkk4">death scores</a>, <a href="https://health.data.ny.gov/d/jjir-cuty">complication scores</a>, <a href="https://health.data.ny.gov/d/amqp-cz9w">readmission scores</a>. NYC Health Department: <a href="https://data.cityofnewyork.us/d/csut-3wpr">Community Health Survey</a>. Data downloaded December 6, 2026.<br><b>AI use:</b> code written with Claude, a generative AI tool by Anthropic, under our direction.</footer>
+</div>
+
+</main>
+<script src="d3.min.js"></script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script>dash.start();</script>
+</body>
+</html>
